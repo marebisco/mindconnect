@@ -23,7 +23,7 @@ app.use(helmet({
 app.use(cors({
   origin: process.env.FRONTEND_URL,
   credentials: true,
-  methods: ["GET", "POST", "PATCH", "DELETE"],
+  methods: ["GET", "POST", "PATCH", "PUT", "DELETE"],
 }));
 app.use(express.json({ limit: "3mb" }));    // caps request body size — raised from 10kb to fit base64 PRC ID uploads, still bounded to mitigate payload-based DoS
 app.use(mongoSanitize());                   // Control #2 (MongoDB version): strips $, . operators from input
