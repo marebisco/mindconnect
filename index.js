@@ -15,6 +15,10 @@ const meetingLinkRoutes = require("./routes/meetingLinkRoutes");
 
 const app = express();
 
+// Render (and most hosts) sit behind a reverse proxy that adds X-Forwarded-For.
+// Express needs to be told to trust that header, or express-rate-limit throws.
+app.set("trust proxy", 1);
+
 // --- Security middleware (applied globally, before any route) ---
 app.use(helmet({
   contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], objectSrc: ["'none'"] } },
