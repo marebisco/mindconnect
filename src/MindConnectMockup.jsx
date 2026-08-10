@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 
 /* ---------- Backend connection ---------- */
-const API_URL = "http://localhost:5000";
+const API_URL = "https://mindconnect-backend-mba8.onrender.com";
 
 async function apiCall(path, { method = "POST", body, token } = {}) {
   const res = await fetch(`${API_URL}${path}`, {
